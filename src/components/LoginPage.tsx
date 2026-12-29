@@ -34,7 +34,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           <div className="space-y-1">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
               <Users className="h-3 w-3" aria-hidden="true" />
-              Sakthi &amp; Mythili &bull; Jan 1 – Jun 30, 2027
+              Mythili &bull; Jan 1 – Jun 30, 2027
             </span>
             <h1 className="text-xl font-bold tracking-tight text-slate-900">
               SWE &amp; AI 181-Day Challenge

@@ -56,6 +56,15 @@ export const TodayCockpitTab: React.FC<TodayCockpitTabProps> = ({
 
   return (
     <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-base sm:text-lg font-bold text-slate-900">
+          Welcome, Mythili
+        </h2>
+        <span className="text-xs text-slate-500">
+          Jan 1 – Jun 30, 2027 &bull; 181-Day Challenge
+        </span>
+      </div>
+
       {/* 1. 181-Day Consistency Heatmap */}
       <ActivityHeatmap
         days={days}

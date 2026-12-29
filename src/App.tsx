@@ -272,11 +272,10 @@ export const App: React.FC = () => {
                 setActiveTab(tab.id);
                 setMobileMenuOpen(false);
               }}
-              className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors ${
-                active
-                  ? 'bg-blue-50 text-blue-700'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-              }`}
+              className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors ${active
+                ? 'bg-blue-50 text-blue-700'
+                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                }`}
             >
               <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="truncate">{tab.label}</span>
@@ -310,9 +309,8 @@ export const App: React.FC = () => {
                 </div>
                 <div className="h-1.5 rounded-full bg-slate-200 overflow-hidden">
                   <div
-                    className={`h-full transition-all duration-200 ${
-                      isMe ? 'bg-blue-600' : 'bg-emerald-500'
-                    }`}
+                    className={`h-full transition-all duration-200 ${isMe ? 'bg-blue-600' : 'bg-emerald-500'
+                      }`}
                     style={{ width: `${pct}%` }}
                   />
                 </div>
@@ -323,11 +321,10 @@ export const App: React.FC = () => {
 
         <button
           onClick={() => setCreatorMode((v) => !v)}
-          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border transition-colors ${
-            creatorMode
-              ? 'bg-blue-50 text-blue-700 border-blue-200'
-              : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-          }`}
+          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border transition-colors ${creatorMode
+            ? 'bg-blue-50 text-blue-700 border-blue-200'
+            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+            }`}
         >
           <span className="inline-flex items-center gap-2">
             <Shield className="h-3.5 w-3.5" aria-hidden="true" />
@@ -414,89 +411,89 @@ export const App: React.FC = () => {
             />
           )}
 
-        {activeTab === 'MCQ' && (
-          <McqEngineTab
-            modules={modules}
-            mcqs={mcqs}
-            wrongMcqIds={progress.wrong_mcq_ids}
-            quizHistory={progress.quiz_history}
-            onRecordQuizResult={handleRecordQuizResult}
-          />
-        )}
+          {activeTab === 'MCQ' && (
+            <McqEngineTab
+              modules={modules}
+              mcqs={mcqs}
+              wrongMcqIds={progress.wrong_mcq_ids}
+              quizHistory={progress.quiz_history}
+              onRecordQuizResult={handleRecordQuizResult}
+            />
+          )}
 
-        {activeTab === 'SNIPPETS' && (
-          <SnippetArenaTab
-            modules={modules}
-            completedSnippetIds={progress.snippet_completed_ids}
-            onToggleSnippetMastered={handleToggleSnippetMastered}
-          />
-        )}
+          {activeTab === 'SNIPPETS' && (
+            <SnippetArenaTab
+              modules={modules}
+              completedSnippetIds={progress.snippet_completed_ids}
+              onToggleSnippetMastered={handleToggleSnippetMastered}
+            />
+          )}
 
-        {activeTab === 'CREATOR' && (
-          <CreatorManagerTab
-            creatorMode={creatorMode}
-            modules={modules}
-            days={days}
-            mcqs={mcqs}
-            onSaveModule={async (mod) => {
-              await storageAdapter.upsertModule(mod);
-              await loadAllData(userId);
-            }}
-            onDeleteModule={async (id) => {
-              await storageAdapter.deleteModule(id);
-              await loadAllData(userId);
-            }}
-            onSaveDay={async (day) => {
-              await storageAdapter.upsertDay(day);
-              await loadAllData(userId);
-            }}
-            onDeleteDay={async (dayCode) => {
-              await storageAdapter.deleteDay(dayCode);
-              await loadAllData(userId);
-            }}
-            onSaveMcq={async (mcq) => {
-              await storageAdapter.upsertMcq(mcq);
-              await loadAllData(userId);
-            }}
-            onDeleteMcq={async (id) => {
-              await storageAdapter.deleteMcq(id);
-              await loadAllData(userId);
-            }}
-            onImportBackup={async (backup) => {
-              await storageAdapter.importBackup(backup);
-              await loadAllData(userId);
-            }}
-          />
-        )}
-      </main>
+          {activeTab === 'CREATOR' && (
+            <CreatorManagerTab
+              creatorMode={creatorMode}
+              modules={modules}
+              days={days}
+              mcqs={mcqs}
+              onSaveModule={async (mod) => {
+                await storageAdapter.upsertModule(mod);
+                await loadAllData(userId);
+              }}
+              onDeleteModule={async (id) => {
+                await storageAdapter.deleteModule(id);
+                await loadAllData(userId);
+              }}
+              onSaveDay={async (day) => {
+                await storageAdapter.upsertDay(day);
+                await loadAllData(userId);
+              }}
+              onDeleteDay={async (dayCode) => {
+                await storageAdapter.deleteDay(dayCode);
+                await loadAllData(userId);
+              }}
+              onSaveMcq={async (mcq) => {
+                await storageAdapter.upsertMcq(mcq);
+                await loadAllData(userId);
+              }}
+              onDeleteMcq={async (id) => {
+                await storageAdapter.deleteMcq(id);
+                await loadAllData(userId);
+              }}
+              onImportBackup={async (backup) => {
+                await storageAdapter.importBackup(backup);
+                await loadAllData(userId);
+              }}
+            />
+          )}
+        </main>
 
-      {/* Slide-Over Day Detail Drawer */}
-      <DayDetailDrawer
-        day={drawerDay}
-        module={drawerDay ? modules.find((m) => m.id === drawerDay.module_id) : undefined}
-        isDone={drawerDay ? progress.completed_days.includes(drawerDay.day_code) : false}
-        onClose={() => setDrawerDay(null)}
-        onToggleComplete={handleToggleDayComplete}
-      />
+        {/* Slide-Over Day Detail Drawer */}
+        <DayDetailDrawer
+          day={drawerDay}
+          module={drawerDay ? modules.find((m) => m.id === drawerDay.module_id) : undefined}
+          isDone={drawerDay ? progress.completed_days.includes(drawerDay.day_code) : false}
+          onClose={() => setDrawerDay(null)}
+          onToggleComplete={handleToggleDayComplete}
+        />
 
-      {/* Global Cmd+K Command Palette */}
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        days={days}
-        modules={modules}
-        onSelectDay={(day) => setDrawerDay(day)}
-        onNavigateTab={(tab) => setActiveTab(tab)}
-      />
+        {/* Global Cmd+K Command Palette */}
+        <CommandPalette
+          open={paletteOpen}
+          onClose={() => setPaletteOpen(false)}
+          days={days}
+          modules={modules}
+          onSelectDay={(day) => setDrawerDay(day)}
+          onNavigateTab={(tab) => setActiveTab(tab)}
+        />
 
-      {/* Daily Completion Celebration Popper Modal */}
-      <CelebrationModal
-        dayCode={celebrationDay}
-        displayName={profile.display_name}
-        completedCount={progress.completed_days.length}
-        streakCount={profile.streak_count}
-        onClose={() => setCelebrationDay(null)}
-      />
+        {/* Daily Completion Celebration Popper Modal */}
+        <CelebrationModal
+          dayCode={celebrationDay}
+          displayName={profile.display_name}
+          completedCount={progress.completed_days.length}
+          streakCount={profile.streak_count}
+          onClose={() => setCelebrationDay(null)}
+        />
       </div>
     </div>
   );
