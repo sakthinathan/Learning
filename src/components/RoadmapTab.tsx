@@ -159,6 +159,25 @@ export const RoadmapTab: React.FC<RoadmapTabProps> = ({
               </div>
             </div>
           </div>
+
+          {/* Learning References for Next Up Day */}
+          {moduleMap.get(nextPendingDay.module_id)?.open_source_links && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">
+              <span className="text-[11px] font-semibold text-slate-500 mr-1">References:</span>
+              {moduleMap.get(nextPendingDay.module_id)!.open_source_links.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 hover:bg-blue-50 text-[11px] font-medium text-slate-700 hover:text-blue-700 transition-colors"
+                >
+                  <span>{link.label}</span>
+                  <ExternalLink className="h-2.5 w-2.5 text-slate-400" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       )}
 

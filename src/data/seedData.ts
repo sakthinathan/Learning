@@ -9,23 +9,33 @@ import type {
 
 const COMMON_DSA_LINKS: Record<string, OpenSourceLink> = {
   neetcode: { label: 'NeetCode 150', url: 'https://neetcode.io/practice', category: 'DSA' },
+  neetcodeYt: { label: 'YouTube: NeetCode', url: 'https://www.youtube.com/@NeetCode', category: 'DSA' },
   striver: { label: 'Striver A2Z Sheet', url: 'https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2', category: 'DSA' },
+  striverYt: { label: 'YouTube: takeUforward', url: 'https://www.youtube.com/@takeUforward', category: 'DSA' },
+  w3Java: { label: 'W3Schools: Java', url: 'https://www.w3schools.com/java/java_hashmap.asp', category: 'DSA' },
+  gfgDsa: { label: 'GeeksforGeeks: DSA', url: 'https://www.geeksforgeeks.org/dsa/dsa-tutorial-learn-data-structures-and-algorithms/', category: 'DSA' },
+  baeldungJava: { label: 'Baeldung: Java', url: 'https://www.baeldung.com/java-collections', category: 'DSA' },
   cpAlgo: { label: 'CP-Algorithms', url: 'https://cp-algorithms.com/', category: 'DSA' },
   visualgo: { label: 'VisuAlgo', url: 'https://visualgo.net/en', category: 'DSA' },
   javaDocs: { label: 'Oracle Java 21 Docs', url: 'https://docs.oracle.com/en/java/javase/21/docs/api/', category: 'DSA' },
   sysDesign: { label: 'System Design Primer', url: 'https://github.com/donnemartin/system-design-primer', category: 'DSA' },
+  byteByteGoYt: { label: 'YouTube: ByteByteGo', url: 'https://www.youtube.com/@ByteByteGo', category: 'DSA' },
 };
 
 const COMMON_AI_LINKS: Record<string, OpenSourceLink> = {
   springAi: { label: 'Spring AI Reference', url: 'https://docs.spring.io/spring-ai/reference/', category: 'AI' },
+  danVegaYt: { label: 'YouTube: Dan Vega (Spring AI)', url: 'https://www.youtube.com/@DanVega', category: 'AI' },
   geminiJava: { label: 'Google Gen AI Java SDK', url: 'https://github.com/googleapis/java-genai', category: 'AI' },
   pgvector: { label: 'PGVector Docs', url: 'https://github.com/pgvector/pgvector', category: 'AI' },
+  w3React: { label: 'W3Schools: React', url: 'https://www.w3schools.com/react/', category: 'AI' },
   reactTs: { label: 'React TypeScript Cheatsheet', url: 'https://react-typescript-cheatsheet.netlify.app/', category: 'AI' },
+  baeldungSpringAi: { label: 'Baeldung: Spring AI', url: 'https://www.baeldung.com/spring-ai', category: 'AI' },
 };
 
 const COMMON_COMM_LINKS: Record<string, OpenSourceLink> = {
   starGuide: { label: 'Googleyness & STAR Guide', url: 'https://www.techinterviewhandbook.org/behavioral-interview/', category: 'COMM' },
   engComm: { label: 'StaffEng Communication', url: 'https://staffeng.com/guides/', category: 'COMM' },
+  pramp: { label: 'Pramp Live Mocks', url: 'https://www.pramp.com/', category: 'COMM' },
 };
 
 const SNIPPETS: Record<string, CodingSnippet> = {
@@ -867,18 +877,34 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
   },
 ];
 
-export const SEED_MODULES: CurriculumModule[] = WEEK_BLUEPRINTS.map((bp, idx) => ({
-  id: `m${bp.month}-w${bp.week}`,
-  month_num: bp.month,
-  week_num: bp.week,
-  title: bp.title,
-  dsa_topics: bp.dsaTopics,
-  ai_weekend_topic: bp.aiTopic,
-  comm_goal: bp.commGoal,
-  open_source_links: bp.links,
-  coding_snippet: SNIPPETS[`m${bp.month}-w${bp.week}`] ?? null,
-  sort_order: idx + 1,
-}));
+export const SEED_MODULES: CurriculumModule[] = WEEK_BLUEPRINTS.map((bp, idx) => {
+  const defaultExtra: OpenSourceLink[] = [
+    COMMON_DSA_LINKS.neetcodeYt,
+    COMMON_DSA_LINKS.striverYt,
+    COMMON_DSA_LINKS.w3Java,
+    COMMON_DSA_LINKS.gfgDsa,
+    COMMON_AI_LINKS.danVegaYt,
+    COMMON_AI_LINKS.w3React,
+  ];
+  const mergedLinks = [...bp.links];
+  for (const extra of defaultExtra) {
+    if (!mergedLinks.some((l) => l.url === extra.url)) {
+      mergedLinks.push(extra);
+    }
+  }
+  return {
+    id: `m${bp.month}-w${bp.week}`,
+    month_num: bp.month,
+    week_num: bp.week,
+    title: bp.title,
+    dsa_topics: bp.dsaTopics,
+    ai_weekend_topic: bp.aiTopic,
+    comm_goal: bp.commGoal,
+    open_source_links: mergedLinks,
+    coding_snippet: SNIPPETS[`m${bp.month}-w${bp.week}`] ?? null,
+    sort_order: idx + 1,
+  };
+});
 
 function buildAll181Days(): CurriculumDay[] {
   const days: CurriculumDay[] = [];
