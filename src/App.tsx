@@ -29,7 +29,7 @@ import { SnippetArenaTab } from './components/SnippetArenaTab';
 import { CreatorManagerTab } from './components/CreatorManagerTab';
 import { DayDetailDrawer } from './components/DayDetailDrawer';
 import { CommandPalette } from './components/CommandPalette';
-import { SignInModal } from './components/SignInModal';
+import { LoginPage } from './components/LoginPage';
 
 type ActiveTab = 'TODAY' | 'ROADMAP' | 'MCQ' | 'SNIPPETS' | 'CREATOR';
 
@@ -208,6 +208,18 @@ export const App: React.FC = () => {
       <div className="min-h-screen bg-slate-50 flex items-center justify-center text-slate-600 text-sm">
         Loading SWE &amp; AI 181-Day Challenge Portal...
       </div>
+    );
+  }
+
+  if (storageAdapter.isCloudMode() && !isAuthenticated) {
+    return (
+      <LoginPage
+        onGoogleSignIn={() => storageAdapter.signInWithGoogle()}
+        onMagicLinkSignIn={async (email) => {
+          const { error } = await storageAdapter.signInWithMagicLink(email);
+          return error;
+        }}
+      />
     );
   }
 
@@ -470,16 +482,6 @@ export const App: React.FC = () => {
         modules={modules}
         onSelectDay={(day) => setDrawerDay(day)}
         onNavigateTab={(tab) => setActiveTab(tab)}
-      />
-
-      {/* Auto Sign-In Popup when Cloud Mode is active & user is not signed in */}
-      <SignInModal
-        open={storageAdapter.isCloudMode() && !isAuthenticated}
-        onGoogleSignIn={() => storageAdapter.signInWithGoogle()}
-        onMagicLinkSignIn={async (email) => {
-          const { error } = await storageAdapter.signInWithMagicLink(email);
-          return error;
-        }}
       />
       </div>
     </div>
