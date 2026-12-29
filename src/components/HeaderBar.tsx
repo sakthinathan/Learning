@@ -11,6 +11,7 @@ import {
   Mail,
   Menu,
   Pencil,
+  Search,
   User,
 } from 'lucide-react';
 import type { UserProfile, UserProgress } from '../types/portal';
@@ -18,6 +19,7 @@ import type { UserProfile, UserProgress } from '../types/portal';
 interface HeaderBarProps {
   pageTitle: string;
   onOpenMobileMenu: () => void;
+  onOpenSearch: () => void;
   isCloudMode: boolean;
   isAuthenticated: boolean;
   isEmptyInCloud: boolean;
@@ -34,6 +36,7 @@ interface HeaderBarProps {
 export const HeaderBar: React.FC<HeaderBarProps> = ({
   pageTitle,
   onOpenMobileMenu,
+  onOpenSearch,
   isCloudMode,
   isAuthenticated,
   isEmptyInCloud,
@@ -93,8 +96,20 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
         <h2 className="text-sm sm:text-base font-bold text-slate-900 truncate">{pageTitle}</h2>
       </div>
 
-      {/* Right: Seed CTA (if needed) + Top-Right Profile Pill */}
-      <div className="flex items-center gap-2.5 shrink-0 relative">
+      {/* Right: Search (Cmd+K) + Seed CTA + Top-Right Profile Pill */}
+      <div className="flex items-center gap-2 shrink-0 relative">
+        <button
+          onClick={onOpenSearch}
+          className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs text-slate-500 transition-colors"
+          aria-label="Quick search (Command+K)"
+        >
+          <Search className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="hidden sm:inline">Search...</span>
+          <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-white border border-slate-200 rounded text-slate-500">
+            ⌘K
+          </kbd>
+        </button>
+
         {isCloudMode && isEmptyInCloud && (
           <button
             onClick={onSeedCloud}

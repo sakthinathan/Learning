@@ -3,6 +3,7 @@ import {
   Brain,
   Calendar,
   Code2,
+  Compass,
   Settings2,
   Shield,
   Terminal,
@@ -21,16 +22,21 @@ import type {
   UserProgress,
 } from './types/portal';
 import { HeaderBar } from './components/HeaderBar';
+import { TodayCockpitTab } from './components/TodayCockpitTab';
 import { RoadmapTab } from './components/RoadmapTab';
 import { McqEngineTab } from './components/McqEngineTab';
 import { SnippetArenaTab } from './components/SnippetArenaTab';
 import { CreatorManagerTab } from './components/CreatorManagerTab';
+import { DayDetailDrawer } from './components/DayDetailDrawer';
+import { CommandPalette } from './components/CommandPalette';
 
-type ActiveTab = 'ROADMAP' | 'MCQ' | 'SNIPPETS' | 'CREATOR';
+type ActiveTab = 'TODAY' | 'ROADMAP' | 'MCQ' | 'SNIPPETS' | 'CREATOR';
 
 export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('ROADMAP');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('TODAY');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [drawerDay, setDrawerDay] = useState<CurriculumDay | null>(null);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [creatorMode, setCreatorMode] = useState(false);
 
@@ -114,6 +120,17 @@ export const App: React.FC = () => {
     };
   }, [loadAllData]);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   const handleSeedCloud = async () => {
     setSeedingCloud(true);
     const { error } = await storageAdapter.seedCloudDatabase();
@@ -193,13 +210,14 @@ export const App: React.FC = () => {
   }
 
   const navItems = [
-    { id: 'ROADMAP' as const, label: '181-Day Roadmap', icon: Calendar },
+    { id: 'TODAY' as const, label: "Today's Cockpit", icon: Compass },
+    { id: 'ROADMAP' as const, label: '181-Day Schedule', icon: Calendar },
     { id: 'MCQ' as const, label: 'Snowball MCQ Engine', icon: Brain },
     { id: 'SNIPPETS' as const, label: 'No-IDE Snippet Arena', icon: Code2 },
     { id: 'CREATOR' as const, label: 'Topic & Question Manager', icon: Settings2 },
   ];
 
-  const activeTitle = navItems.find((t) => t.id === activeTab)?.label ?? '181-Day Roadmap';
+  const activeTitle = navItems.find((t) => t.id === activeTab)?.label ?? "Today's Cockpit";
 
   const SidebarContent = () => (
     <div className="flex flex-col h-full">
@@ -327,6 +345,7 @@ export const App: React.FC = () => {
         <HeaderBar
           pageTitle={activeTitle}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          onOpenSearch={() => setPaletteOpen(true)}
           isCloudMode={storageAdapter.isCloudMode()}
           isAuthenticated={isAuthenticated}
           isEmptyInCloud={isEmptyInCloud}
@@ -344,14 +363,28 @@ export const App: React.FC = () => {
         />
 
         <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 pb-24 md:pb-8">
-        {activeTab === 'ROADMAP' && (
-          <RoadmapTab
-            modules={modules}
-            days={days}
-            completedDays={progress.completed_days}
-            onToggleDayComplete={handleToggleDayComplete}
-          />
-        )}
+          {activeTab === 'TODAY' && (
+            <TodayCockpitTab
+              modules={modules}
+              days={days}
+              completedDays={progress.completed_days}
+              wrongMcqCount={progress.wrong_mcq_ids.length}
+              completedSnippetCount={progress.snippet_completed_ids.length}
+              onToggleDayComplete={handleToggleDayComplete}
+              onOpenDayDrawer={(day) => setDrawerDay(day)}
+              onNavigateTab={(tab) => setActiveTab(tab)}
+            />
+          )}
+
+          {activeTab === 'ROADMAP' && (
+            <RoadmapTab
+              modules={modules}
+              days={days}
+              completedDays={progress.completed_days}
+              onToggleDayComplete={handleToggleDayComplete}
+              onOpenDayDrawer={(day) => setDrawerDay(day)}
+            />
+          )}
 
         {activeTab === 'MCQ' && (
           <McqEngineTab
@@ -412,12 +445,13 @@ export const App: React.FC = () => {
       {/* Mobile Bottom Tab Bar */}
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-4"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-5"
       >
         {[
-          { id: 'ROADMAP' as const, label: 'Roadmap', icon: Calendar },
+          { id: 'TODAY' as const, label: 'Today', icon: Compass },
+          { id: 'ROADMAP' as const, label: 'Plan', icon: Calendar },
           { id: 'MCQ' as const, label: 'MCQ', icon: Brain },
-          { id: 'SNIPPETS' as const, label: 'Snippets', icon: Code2 },
+          { id: 'SNIPPETS' as const, label: 'Code', icon: Code2 },
           { id: 'CREATOR' as const, label: 'Manage', icon: Settings2 },
         ].map((tab) => {
           const Icon = tab.icon;
@@ -426,7 +460,7 @@ export const App: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex flex-col items-center justify-center py-2.5 gap-1 text-[11px] font-semibold active:bg-slate-100 transition-colors ${
+              className={`flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-semibold active:bg-slate-100 transition-colors ${
                 active ? 'text-blue-600' : 'text-slate-500'
               }`}
             >
@@ -436,6 +470,25 @@ export const App: React.FC = () => {
           );
         })}
       </nav>
+
+      {/* Slide-Over Day Detail Drawer */}
+      <DayDetailDrawer
+        day={drawerDay}
+        module={drawerDay ? modules.find((m) => m.id === drawerDay.module_id) : undefined}
+        isDone={drawerDay ? progress.completed_days.includes(drawerDay.day_code) : false}
+        onClose={() => setDrawerDay(null)}
+        onToggleComplete={handleToggleDayComplete}
+      />
+
+      {/* Global Cmd+K Command Palette */}
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        days={days}
+        modules={modules}
+        onSelectDay={(day) => setDrawerDay(day)}
+        onNavigateTab={(tab) => setActiveTab(tab)}
+      />
       </div>
     </div>
   );
