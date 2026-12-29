@@ -10,6 +10,8 @@ import {
   LogOut,
   Mail,
   Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
   Pencil,
   Search,
   User,
@@ -18,7 +20,8 @@ import type { UserProfile, UserProgress } from '../types/portal';
 
 interface HeaderBarProps {
   pageTitle: string;
-  onOpenMobileMenu: () => void;
+  sidebarOpen: boolean;
+  onToggleSidebar: () => void;
   onOpenSearch: () => void;
   isCloudMode: boolean;
   isAuthenticated: boolean;
@@ -35,7 +38,8 @@ interface HeaderBarProps {
 
 export const HeaderBar: React.FC<HeaderBarProps> = ({
   pageTitle,
-  onOpenMobileMenu,
+  sidebarOpen,
+  onToggleSidebar,
   onOpenSearch,
   isCloudMode,
   isAuthenticated,
@@ -84,14 +88,25 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
 
   return (
     <header className="h-14 bg-white border-b border-slate-200 sticky top-0 z-30 px-4 sm:px-6 flex items-center justify-between gap-3">
-      {/* Left: Mobile Menu Button + Page Title */}
-      <div className="flex items-center gap-3 min-w-0">
+      {/* Left: Unified Show/Hide Menu Button (Web + Mobile) + Page Title */}
+      <div className="flex items-center gap-2.5 min-w-0">
         <button
-          onClick={onOpenMobileMenu}
-          className="md:hidden p-2 -ml-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-          aria-label="Open navigation menu"
+          onClick={onToggleSidebar}
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200 text-xs font-semibold transition-colors"
+          aria-label={sidebarOpen ? 'Hide menu' : 'Show menu'}
+          aria-expanded={sidebarOpen}
         >
-          <Menu className="h-5 w-5" aria-hidden="true" />
+          <span className="md:hidden">
+            <Menu className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <span className="hidden md:inline-flex">
+            {sidebarOpen ? (
+              <PanelLeftClose className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
+            )}
+          </span>
+          <span className="hidden sm:inline">{sidebarOpen ? 'Hide' : 'Menu'}</span>
         </button>
         <h2 className="text-sm sm:text-base font-bold text-slate-900 truncate">{pageTitle}</h2>
       </div>

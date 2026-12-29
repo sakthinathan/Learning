@@ -35,6 +35,7 @@ type ActiveTab = 'TODAY' | 'ROADMAP' | 'MCQ' | 'SNIPPETS' | 'CREATOR';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ActiveTab>('TODAY');
+  const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [drawerDay, setDrawerDay] = useState<CurriculumDay | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -324,12 +325,14 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex">
-      {/* Desktop Left Sidebar */}
-      <aside className="hidden md:flex md:w-60 lg:w-64 shrink-0 bg-white border-r border-slate-200 sticky top-0 h-screen">
-        <SidebarContent />
-      </aside>
+      {/* Desktop Left Sidebar (Collapsible) */}
+      {desktopSidebarOpen && (
+        <aside className="hidden md:flex md:w-60 lg:w-64 shrink-0 bg-white border-r border-slate-200 sticky top-0 h-screen">
+          <SidebarContent />
+        </aside>
+      )}
 
-      {/* Mobile Slide-out Sidebar */}
+      {/* Mobile Slide-out Sidebar (Auto-hides on selection) */}
       {mobileMenuOpen && (
         <div className="md:hidden fixed inset-0 z-50 flex">
           <div
@@ -346,7 +349,14 @@ export const App: React.FC = () => {
       <div className="flex-1 min-w-0 flex flex-col">
         <HeaderBar
           pageTitle={activeTitle}
-          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          sidebarOpen={desktopSidebarOpen}
+          onToggleSidebar={() => {
+            if (window.innerWidth < 768) {
+              setMobileMenuOpen((v) => !v);
+            } else {
+              setDesktopSidebarOpen((v) => !v);
+            }
+          }}
           onOpenSearch={() => setPaletteOpen(true)}
           isCloudMode={storageAdapter.isCloudMode()}
           isAuthenticated={isAuthenticated}
@@ -364,7 +374,7 @@ export const App: React.FC = () => {
           onSignOut={() => storageAdapter.signOut()}
         />
 
-        <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 pb-24 md:pb-8">
+        <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 pb-10">
           {activeTab === 'TODAY' && (
             <TodayCockpitTab
               modules={modules}
@@ -443,35 +453,6 @@ export const App: React.FC = () => {
           />
         )}
       </main>
-
-      {/* Mobile Bottom Tab Bar */}
-      <nav
-        aria-label="Mobile navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-5"
-      >
-        {[
-          { id: 'TODAY' as const, label: 'Today', icon: Compass },
-          { id: 'ROADMAP' as const, label: 'Plan', icon: Calendar },
-          { id: 'MCQ' as const, label: 'MCQ', icon: Brain },
-          { id: 'SNIPPETS' as const, label: 'Code', icon: Code2 },
-          { id: 'CREATOR' as const, label: 'Manage', icon: Settings2 },
-        ].map((tab) => {
-          const Icon = tab.icon;
-          const active = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-semibold active:bg-slate-100 transition-colors ${
-                active ? 'text-blue-600' : 'text-slate-500'
-              }`}
-            >
-              <Icon className="h-5 w-5" aria-hidden="true" />
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
-      </nav>
 
       {/* Slide-Over Day Detail Drawer */}
       <DayDetailDrawer
