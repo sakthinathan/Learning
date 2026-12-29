@@ -39,7 +39,6 @@ export const App: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [drawerDay, setDrawerDay] = useState<CurriculumDay | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [signInDismissed, setSignInDismissed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [creatorMode, setCreatorMode] = useState(false);
 
@@ -475,8 +474,7 @@ export const App: React.FC = () => {
 
       {/* Auto Sign-In Popup when Cloud Mode is active & user is not signed in */}
       <SignInModal
-        open={storageAdapter.isCloudMode() && !isAuthenticated && !signInDismissed}
-        onClose={() => setSignInDismissed(true)}
+        open={storageAdapter.isCloudMode() && !isAuthenticated}
         onGoogleSignIn={() => storageAdapter.signInWithGoogle()}
         onMagicLinkSignIn={async (email) => {
           const { error } = await storageAdapter.signInWithMagicLink(email);

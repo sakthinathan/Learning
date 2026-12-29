@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
-import { LogIn, Mail, Terminal, X } from 'lucide-react';
+import { LogIn, Mail, Terminal } from 'lucide-react';
 
 interface SignInModalProps {
   open: boolean;
-  onClose: () => void;
   onGoogleSignIn: () => void;
   onMagicLinkSignIn: (email: string) => Promise<string | null>;
 }
 
 export const SignInModal: React.FC<SignInModalProps> = ({
   open,
-  onClose,
   onGoogleSignIn,
   onMagicLinkSignIn,
 }) => {
@@ -36,16 +34,9 @@ export const SignInModal: React.FC<SignInModalProps> = ({
       aria-modal="true"
       aria-label="Sign in to SWE & AI 181-Day Challenge"
     >
-      <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px]" onClick={onClose} />
+      <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px]" />
 
       <div className="relative w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-2xl p-6 space-y-5 z-10">
-        <button
-          onClick={onClose}
-          className="absolute right-4 top-4 p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-          aria-label="Close sign in modal"
-        >
-          <X className="h-4 w-4" aria-hidden="true" />
-        </button>
 
         <div className="flex items-center gap-3">
           <div className="h-10 w-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm shrink-0">
@@ -100,15 +91,6 @@ export const SignInModal: React.FC<SignInModalProps> = ({
             {msg}
           </p>
         )}
-
-        <div className="text-center pt-1">
-          <button
-            onClick={onClose}
-            className="text-xs font-medium text-slate-500 hover:text-slate-800 underline underline-offset-2"
-          >
-            Continue without signing in (Local Mode)
-          </button>
-        </div>
       </div>
     </div>
   );
