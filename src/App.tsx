@@ -30,6 +30,7 @@ import { CreatorManagerTab } from './components/CreatorManagerTab';
 import { DayDetailDrawer } from './components/DayDetailDrawer';
 import { CommandPalette } from './components/CommandPalette';
 import { LoginPage } from './components/LoginPage';
+import { CelebrationModal } from './components/CelebrationModal';
 
 type ActiveTab = 'TODAY' | 'ROADMAP' | 'MCQ' | 'SNIPPETS' | 'CREATOR';
 
@@ -39,6 +40,7 @@ export const App: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [drawerDay, setDrawerDay] = useState<CurriculumDay | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [celebrationDay, setCelebrationDay] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [creatorMode, setCreatorMode] = useState(false);
 
@@ -156,6 +158,9 @@ export const App: React.FC = () => {
     setProfile(updated.profile);
     setProgress(updated.progress);
     setFriends(await storageAdapter.getAllFriendsProgress());
+    if (!exists) {
+      setCelebrationDay(dayCode);
+    }
   };
 
   const handleRecordQuizResult = async (
@@ -482,6 +487,15 @@ export const App: React.FC = () => {
         modules={modules}
         onSelectDay={(day) => setDrawerDay(day)}
         onNavigateTab={(tab) => setActiveTab(tab)}
+      />
+
+      {/* Daily Completion Celebration Popper Modal */}
+      <CelebrationModal
+        dayCode={celebrationDay}
+        displayName={profile.display_name}
+        completedCount={progress.completed_days.length}
+        streakCount={profile.streak_count}
+        onClose={() => setCelebrationDay(null)}
       />
       </div>
     </div>
