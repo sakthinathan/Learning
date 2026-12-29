@@ -86,7 +86,7 @@ export const TodayCockpitTab: React.FC<TodayCockpitTabProps> = ({
 
             <button
               onClick={() => onToggleDayComplete(activeDay.day_code)}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
+              className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-lg text-sm sm:text-xs font-semibold transition-colors ${
                 isDone
                   ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
                   : 'bg-slate-900 hover:bg-slate-800 text-white'
@@ -101,12 +101,12 @@ export const TodayCockpitTab: React.FC<TodayCockpitTabProps> = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-2 border-t border-slate-100">
-            <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm sm:text-xs pt-2 border-t border-slate-100">
+            <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 sm:p-3">
               <span className="font-bold text-slate-900 block mb-1">Morning (No IDE)</span>
               <p className="text-slate-600 leading-relaxed">{activeDay.morning_task}</p>
             </div>
-            <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+            <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 sm:p-3">
               <span className="font-bold text-slate-900 block mb-1">
                 {activeDay.weekend_ai_task ? 'Weekend AI + React' : 'Evening & Comm'}
               </span>
@@ -114,19 +114,19 @@ export const TodayCockpitTab: React.FC<TodayCockpitTabProps> = ({
                 {activeDay.weekend_ai_task ?? activeDay.evening_task}
               </p>
             </div>
-            <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+            <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 sm:p-3">
               <span className="font-bold text-slate-900 block mb-1.5">Target Problems</span>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2 sm:gap-1.5">
                 {activeDay.problems.map((prob) => (
                   <a
                     key={prob.name}
                     href={prob.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-blue-400 text-slate-800 font-medium transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg bg-white border border-slate-200 hover:border-blue-400 text-slate-800 font-medium transition-colors"
                   >
                     <span>{prob.name}</span>
-                    <ExternalLink className="h-3 w-3 text-slate-400" aria-hidden="true" />
+                    <ExternalLink className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-slate-400" aria-hidden="true" />
                   </a>
                 ))}
               </div>

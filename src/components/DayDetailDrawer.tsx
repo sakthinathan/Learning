@@ -70,7 +70,7 @@ export const DayDetailDrawer: React.FC<DayDetailDrawerProps> = ({
         </div>
 
         {/* Drawer Body */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
+        <div className="flex-1 overflow-y-auto p-5 space-y-5 text-sm sm:text-xs">
           {/* Hourly Blocks */}
           <div className="space-y-3">
             <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-1">
