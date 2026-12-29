@@ -29,6 +29,7 @@ import { SnippetArenaTab } from './components/SnippetArenaTab';
 import { CreatorManagerTab } from './components/CreatorManagerTab';
 import { DayDetailDrawer } from './components/DayDetailDrawer';
 import { CommandPalette } from './components/CommandPalette';
+import { SignInModal } from './components/SignInModal';
 
 type ActiveTab = 'TODAY' | 'ROADMAP' | 'MCQ' | 'SNIPPETS' | 'CREATOR';
 
@@ -37,6 +38,7 @@ export const App: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [drawerDay, setDrawerDay] = useState<CurriculumDay | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [signInDismissed, setSignInDismissed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [creatorMode, setCreatorMode] = useState(false);
 
@@ -488,6 +490,17 @@ export const App: React.FC = () => {
         modules={modules}
         onSelectDay={(day) => setDrawerDay(day)}
         onNavigateTab={(tab) => setActiveTab(tab)}
+      />
+
+      {/* Auto Sign-In Popup when Cloud Mode is active & user is not signed in */}
+      <SignInModal
+        open={storageAdapter.isCloudMode() && !isAuthenticated && !signInDismissed}
+        onClose={() => setSignInDismissed(true)}
+        onGoogleSignIn={() => storageAdapter.signInWithGoogle()}
+        onMagicLinkSignIn={async (email) => {
+          const { error } = await storageAdapter.signInWithMagicLink(email);
+          return error;
+        }}
       />
       </div>
     </div>
